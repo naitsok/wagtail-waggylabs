@@ -70,8 +70,7 @@
                            {% if site_settings.navbar_link_color %}--bs-navbar-brand-color: {{ site_settings.navbar_link_color }};{% endif %}
                            {% if site_settings.navbar_hover_link_color %}--bs-navbar-brand-hover-color: {{ site_settings.navbar_hover_link_color }};{% endif %}">
                 {% if site_settings.show_site_name %}{{ current_site.site_name }}{% endif %}
-                {% if site_settings.site_slogan %}<br /><span class="fs-6 fst-italic px-4 py-0 my-0"><small>{{
-                        site_settings.site_slogan }}</small></span>{% endif %}
+                {% if site_settings.site_slogan %}<br /><span class="fs-6 fst-italic px-4 py-0 my-0"><small>{{ site_settings.site_slogan }}</small></span>{% endif %}
             </a>
             <button class="navbar-toggler d-flex d-lg-none order-3 p-2 border-0 shadow-none fs-2" type="button"
                 data-bs-toggle="offcanvas" data-bs-target="#bdNavbar" aria-controls="bdNavbar"
