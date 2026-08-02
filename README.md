@@ -1,7 +1,7 @@
-[![PyPI](https://img.shields.io/badge/PyPI-v1.2.0-orange)](https://pypi.org/project/wagtail-waggylabs/)
+[![PyPI](https://img.shields.io/badge/PyPI-v1.2.1-orange)](https://pypi.org/project/wagtail-waggylabs/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-# Wagtail-Waggylabs 1.2.0
+# Wagtail-Waggylabs 1.2.1
 
 Waggylabs 1.2.x was updated to use Wagtail 7.x and it was not tested with earlier Wagtail versions. For For use with Wagtail 6, use Waggylabs 1.1.x. For use with Wagtail 5.2, use Waggylabs 1.0.x.
 
@@ -74,6 +74,7 @@ Installation steps:
         "django.contrib.messages",
         "django.contrib.staticfiles",
         "django.contrib.sitemaps",
+        "django.contrib.postgres",
         
         # Other apps for the project
     ]
@@ -304,6 +305,13 @@ The following list shows the important settings of different packages used in Wa
     ```
 
 ## Changelog
+
+### Version 1.2.1
+
+- Updated to Wagtail 7.4.x.
+- Added `django.contrib.postgres` to the `INSTALLED_APPS`.
+- Fixed bug with search not working due to absence of `get_searchable_content` in markdown block.
+- Added tests with Gemini 3.6 Flash.
 
 ### Version 1.2.0
 

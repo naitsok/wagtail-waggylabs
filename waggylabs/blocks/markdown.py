@@ -80,6 +80,11 @@ class MarkdownBlock(TextBlock):
             value = pk_to_markdown(value, context['page'].pk)
         return render_markdown(value, context)
     
+    def get_searchable_content(self, value):
+        if not value:
+            return []
+        return [str(value)]
+
     class Meta:
         icon = 'markdown'
         label_format = _('Text: {value}')

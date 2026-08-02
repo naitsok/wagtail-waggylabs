@@ -13,13 +13,15 @@
 
 {% with settings.waggylabs.WaggyLabsSettings as site_settings %}
 
-<p>
-{% if site_settings.site_icon %}
-{% image site_settings.site_icon original class='img-fluid' %}
-{% else %}
-<img src="{% static 'waggylabs/icons/waggylabs-logo.svg' %}" class="img-fluid" alt="Waggy Labs">
-{% endif %}
-</p>
+<div class="row">
+    <div class="col-sm-4">
+        {% if site_settings.site_icon %}
+        {% image site_settings.site_icon original class='img-fluid' %}
+        {% else %}
+        <img src="{% static 'waggylabs/icons/waggylabs-logo.svg' %}" class="img-fluid" alt="Waggy Labs">
+        {% endif %}
+    </div>
+</div>
 
 {% endwith %}
 

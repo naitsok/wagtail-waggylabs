@@ -11,7 +11,7 @@ from markdown.util import AtomicString
 
 
 class DollarSignPreprocessor(Preprocessor):
-    """Preprocessor to replace \$ symbol with '{{DOLLAR}}' to avoid its determination as LaTeX equation."""
+    r"""Preprocessor to replace \$ symbol with '{{DOLLAR}}' to avoid its determination as LaTeX equation."""
     def run(self, lines):
         new_lines = []
         for line in lines:

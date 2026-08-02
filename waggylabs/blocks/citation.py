@@ -5,7 +5,7 @@ from waggylabs.blocks.label import LabelBlock
 
 
 class CitationBlock(StructBlock):
-    """Block to add one citation with and refence it using LaTeX \cite{...} syntax."""
+    r"""Block to add one citation with and refence it using LaTeX \cite{...} syntax."""
     citation = CharBlock(
         required=False,
         label=_('Title of the citation.'),

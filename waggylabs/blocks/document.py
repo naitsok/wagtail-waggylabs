@@ -7,7 +7,7 @@ from wagtail.documents.blocks import DocumentChooserBlock
 from waggylabs.blocks.label import LabelBlock
 
 class DocumentBlock(StructBlock):
-    """Block to add documents and cite them using \cite{...} syntax."""
+    r"""Block to add documents and cite them using \cite{...} syntax."""
     document = DocumentChooserBlock()
     label = LabelBlock(
         required=False,

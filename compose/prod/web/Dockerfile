@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG PYTHON_VERSION=3.11
+ARG PYTHON_VERSION=3.14
 
 ###########
 # BUILDER #
@@ -18,12 +18,12 @@ ENV PYTHONUNBUFFERED 1
 
 # install system dependencies
 RUN apt-get update --yes --quiet && apt-get install --yes --quiet --no-install-recommends \
-    build-essential \
-    libpq-dev \
-    libmariadb-dev \
-    libjpeg62-turbo-dev \
-    zlib1g-dev \
-    libwebp-dev
+  build-essential \
+  libpq-dev \
+  libmariadb-dev \
+  libjpeg62-turbo-dev \
+  zlib1g-dev \
+  libwebp-dev
 RUN apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
@@ -65,12 +65,12 @@ WORKDIR $APP_HOME
 # Install system packages required by Wagtail and Django.
 # https://github.com/wagtail/wagtail/blob/main/wagtail/project_template/Dockerfile
 RUN apt-get update --yes --quiet && apt-get install --yes --quiet --no-install-recommends \
-    build-essential \
-    libpq-dev \
-    libmariadb-dev \
-    libjpeg62-turbo-dev \
-    zlib1g-dev \
-    libwebp-dev
+  build-essential \
+  libpq-dev \
+  libmariadb-dev \
+  libjpeg62-turbo-dev \
+  zlib1g-dev \
+  libwebp-dev
 RUN apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 

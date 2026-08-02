@@ -79,7 +79,7 @@ def global_editor_js():
 @hooks.register("insert_global_admin_js")
 def get_global_admin_js():
     """Adds additional scripts to all admin pages."""
-    image_doc_title_js = """
+    image_doc_title_js = r"""
     <script>
     window.addEventListener('DOMContentLoaded', function () {
         document.addEventListener('wagtail:images-upload', function(event) {

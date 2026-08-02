@@ -16,14 +16,15 @@ def search(request):
     query_string = request.GET.get('query', None)
     
     # Parse search query
-    filters, query = parse_query_string(query_string, operator='or')
+    filters, query = parse_query_string(query_string or '', operator='or')
     
     
     if query:
         search_results = Page.objects.live().specific().search(query)
 
         # Log the query so Wagtail can suggest promoted results
-        Query.get(query_string).add_hit()
+        if query_string:
+            Query.get(query_string).add_hit()
     else:
         search_results = Page.objects.none()
         

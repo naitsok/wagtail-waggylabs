@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from modelcluster.fields import ParentalManyToManyField
@@ -116,6 +117,7 @@ class PostPage(BasePage):
     def get_url_parts(self, request=None):
         """Adds date before slug into the path to avoid collisions."""
         if self.live and self.post_list_page:
+            pub_date = self.first_published_at or self.latest_revision_created_at or timezone.now()
             (site_id, site_root_url, page_path) = self.post_list_page.get_url_parts(request)
             return (
                 site_id,
@@ -123,9 +125,9 @@ class PostPage(BasePage):
                 page_path + self.post_list_page.reverse_subpage(
                     'post_by_slug',
                     args=(
-                        self.first_published_at.year,
-                        self.first_published_at.strftime('%b').lower(),
-                        self.first_published_at.strftime('%d'),
+                        pub_date.year,
+                        pub_date.strftime('%b').lower(),
+                        pub_date.strftime('%d'),
                         self.slug,
                     ),
                 )

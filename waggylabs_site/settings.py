@@ -94,6 +94,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
+    "django.contrib.postgres",
 ]
 
 MIDDLEWARE = [
@@ -153,6 +154,9 @@ DATABASES = {
 # Django apps where AutoField was used
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+# Silence treebeard E001 warning from Wagtail/treebeard 5.x dynamic queryset managers on Django 6.0
+SILENCED_SYSTEM_CHECKS = ["treebeard.E001"]
+
 
 # Password validation
 # https://docs.djangoproject.com/en/4.1/ref/settings/#auth-password-validators
@@ -210,6 +214,9 @@ STATIC_URL = "/static/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "mediafiles")
 MEDIA_URL = "/media/"
 
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
 
 # Wagtail settings
 WAGTAIL_APPEND_SLASH = True
@@ -220,6 +227,9 @@ WAGTAIL_SITE_NAME = os.environ.get("WAGTAIL_SITE_NAME", "WaggyLabs")
 WAGTAILSEARCH_BACKENDS = {
     "default": {
         "BACKEND": "wagtail.search.backends.database",
+        'SEARCH_CONFIG': 'english',  # PostgreSQL text search configuration
+        'FUZZY_SIMILARITY_THRESHOLD': 0.3,  # Threshold for fuzzy search (default: 0.3)
+        'FUZZY_PREFIX_BOOST': 0.0,  # Boost for prefix matches (default: 0.0)
     }
 }
 

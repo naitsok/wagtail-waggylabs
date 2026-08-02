@@ -1,0 +1,4 @@
+User-agent: *
+{% if waggylabs_site %}
+Sitemap: {{ waggylabs_site.root_url }}/sitemap.xml
+{% endif %}

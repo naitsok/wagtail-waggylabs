@@ -8,13 +8,15 @@ __pycache__/
 /media
 /static
 /staticfiles
+/mediafiles
+/app
 
 # Local files
 *.sqlite3
 /obj
 /waggylabs_site/settings/local.py
 local.py
-robots.txt
+*.sql
 
 
 /.git

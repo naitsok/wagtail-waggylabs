@@ -1,7 +1,7 @@
 from django import forms
 from django.utils.functional import cached_property
 
-from wagtail.core.blocks import TextBlock
+from wagtail.blocks import TextBlock
 
 from waggylabs.widgets import MathTextarea
 
@@ -38,6 +38,11 @@ class MathBlock(TextBlock):
         if not (value_lower.startswith('\\begin') or  value_lower.startswith('$$')):
             value = '\\begin{equation}\n' + value + '\n\\end{equation}'
         return value
+
+    def get_searchable_content(self, value):
+        if not value:
+            return []
+        return [str(value)]
     
     class Meta:
         icon = 'superscript'
