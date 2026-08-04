@@ -8,9 +8,6 @@
 # database or a cache. For examples, see the Awesome Compose repository:
 # https://github.com/docker/awesome-compose
 
-version: "3.8"
-
-
 services:
   web:
     build:
@@ -30,7 +27,7 @@ services:
       - db
 
   nginx:
-    build: 
+    build:
       context: ./compose/prod/nginx
       cache_from:
         - "${NGINX_IMAGE}"
@@ -62,9 +59,9 @@ services:
       - nginx
 
   db:
-    image: postgres:15.4-alpine
+    image: postgres:18.4-alpine
     volumes:
-      - postgres_data:/var/lib/postgresql/data/
+      - postgres_data:/var/lib/postgresql/
     env_file: env.db.sh
 
 volumes:

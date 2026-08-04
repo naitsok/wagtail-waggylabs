@@ -27,13 +27,6 @@ RUN apt-get update --yes --quiet && apt-get install --yes --quiet --no-install-r
 RUN apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
-# lint
-# RUN pip install flake8==6.1.0
-# COPY ./waggylabs ./waggylabs
-# COPY ./waggylabs_site ./waggylabs_site
-# COPY ./manage.py ./manage.py
-# RUN flake8 --ignore=E501,F401 .
-
 # install python dependencies
 RUN pip install --upgrade pip
 COPY ./requirements.txt .
