@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.14"
           cache: pip
@@ -24,7 +24,7 @@ jobs:
       - name: Run Django tests
         run: python manage.py test
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: "22"
           cache: npm
@@ -39,7 +39,7 @@ jobs:
     needs: test
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Set image names
         run: |
           REPO_LOWER="${GITHUB_REPOSITORY,,}"
@@ -108,8 +108,16 @@ jobs:
       - name: Push images
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
-          docker push ${{ env.WEB_IMAGE }}
-          docker push ${{ env.NGINX_IMAGE }}
+          for image in "${{ env.WEB_IMAGE }}" "${{ env.NGINX_IMAGE }}"; do
+            for attempt in 1 2 3; do
+              docker push "$image" && break
+              if [ "$attempt" -eq 3 ]; then
+                exit 1
+              fi
+              echo "Push failed for $image (attempt $attempt), retrying in 5s..."
+              sleep 5
+            done
+          done
 
   deploy:
     name: Deploy to DigitalOcean
@@ -118,7 +126,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
       - name: Checkout main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Set image names
         run: |
           REPO_LOWER="${GITHUB_REPOSITORY,,}"
