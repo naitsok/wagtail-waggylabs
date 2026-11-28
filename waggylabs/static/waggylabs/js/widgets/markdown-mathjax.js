@@ -1,3 +1,19 @@
+(function (root, factory) {
+    var lib = factory();
+    if (typeof exports === 'object' && typeof module !== 'undefined') {
+        module.exports = lib;
+    } else if (typeof define === 'function' && define.amd) {
+        define([], function() { return lib; });
+    }
+    if (typeof root !== 'undefined') {
+        for (var key in lib) {
+            if (Object.prototype.hasOwnProperty.call(lib, key)) {
+                root[key] = lib[key];
+            }
+        }
+    }
+}(typeof self !== 'undefined' ? self : this, function () {
+
 function getMathJaxMathCommands() {
     return [
     "\\_", "\\,", "\\;", "\\:", "\\!", "\\{", "\\}", "\\\\", "\\&", "\\#", "\\%", "\\>", "\\|", "\\$", "\\above", "\\abovewithdelims", "\\Aboxed", "\\abs", "\\absolutevalue", 
@@ -124,3 +140,10 @@ function getMathJaxTextCommands() {
     "\\begin", "\\end", "\\cite", "\\eqref", "\\ref",  
     ];
 }
+
+    return {
+        getMathJaxMathCommands: getMathJaxMathCommands,
+        getMathJaxEnvs: getMathJaxEnvs,
+        getMathJaxTextCommands: getMathJaxTextCommands
+    };
+}));

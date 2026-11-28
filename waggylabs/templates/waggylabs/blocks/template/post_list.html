@@ -41,7 +41,7 @@
         </div>
         {% if value.show_footer %}
         <div class="card-footer d-inline-flex align-items-center">
-            {% if value.show_avatar %}
+            {% if value.show_avatar and post.owner.wagtail_userprofile.avatar %}
             <div {% if not value.show_username %}class="flex-grow-1"{% endif %}>
                 <a href="{% routablepageurl page 'posts_by_owner' post.owner.get_username %}" class="nav-link">
                 <img src="{{ post.owner.wagtail_userprofile.avatar.url }}" class="float-start me-1" alt="{{ post.owner.get_username }}" style="max-height: 2rem;">
@@ -107,7 +107,7 @@
     </div>
     {% if value.show_footer %}
     <div class="card-footer d-inline-flex align-items-center">
-        {% if value.show_avatar %}
+        {% if value.show_avatar and post.owner.wagtail_userprofile.avatar %}
         <div {% if not value.show_username %}class="flex-grow-1"{% endif %}>
             <a href="{% routablepageurl page 'posts_by_owner' post.owner.get_username %}" class="nav-link">
             <img src="{{ post.owner.wagtail_userprofile.avatar.url }}" class="float-start me-1" alt="{{ post.owner.get_username }}" style="max-height: 2rem;">

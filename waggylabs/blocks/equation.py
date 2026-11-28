@@ -63,7 +63,7 @@ class EquationBlock(StructBlock):
         # if no \begin{...} and \end{...} statements are present
         if not equation_string.startswith('\\begin{'):
             value['equation'] = ('\\begin{equation}\n' +
-                                 value['equation'].trim('$') +
+                                 value['equation'].strip('$') +
                                  '\\end{equation}\n')
         # then check and add label if no \label{...} is found
         # within begin{...} and \end{...} statements

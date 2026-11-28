@@ -1,3 +1,19 @@
+(function (root, factory) {
+    var lib = factory();
+    if (typeof exports === 'object' && typeof module !== 'undefined') {
+        module.exports = lib;
+    } else if (typeof define === 'function' && define.amd) {
+        define([], function() { return lib; });
+    }
+    if (typeof root !== 'undefined') {
+        for (var key in lib) {
+            if (Object.prototype.hasOwnProperty.call(lib, key)) {
+                root[key] = lib[key];
+            }
+        }
+    }
+}(typeof self !== 'undefined' ? self : this, function () {
+
 /*
  * Copyright (c) 2024-present Konstantin Tamarov
  * contact@ktamarov.com
@@ -97,10 +113,15 @@ const HintState = Object.freeze({
  * MathJax commands used in math and text environments.
  */
 function getHinter() {
-    const mathJaxTextCommands = getMathJaxTextCommands();
-    const mathJaxMathCommands = getMathJaxMathCommands();
-    const mathJaxEnvs = getMathJaxEnvs();
-    const emojis = getEmojis(true);
+    const getMathJaxTextCommandsLib = typeof getMathJaxTextCommands !== "undefined" ? getMathJaxTextCommands : (typeof window !== "undefined" ? window.getMathJaxTextCommands : null);
+    const getMathJaxMathCommandsLib = typeof getMathJaxMathCommands !== "undefined" ? getMathJaxMathCommands : (typeof window !== "undefined" ? window.getMathJaxMathCommands : null);
+    const getMathJaxEnvsLib = typeof getMathJaxEnvs !== "undefined" ? getMathJaxEnvs : (typeof window !== "undefined" ? window.getMathJaxEnvs : null);
+    const getEmojisLib = typeof getEmojis !== "undefined" ? getEmojis : (typeof window !== "undefined" ? window.getEmojis : null);
+
+    const mathJaxTextCommands = getMathJaxTextCommandsLib ? getMathJaxTextCommandsLib() : [];
+    const mathJaxMathCommands = getMathJaxMathCommandsLib ? getMathJaxMathCommandsLib() : [];
+    const mathJaxEnvs = getMathJaxEnvsLib ? getMathJaxEnvsLib() : [];
+    const emojis = getEmojisLib ? getEmojisLib(true) : [];
     const citeRegex = new RegExp(/\\cite\{([^\}]*)$/i);
     const eqRefRegex = new RegExp(/\\eqref\{([^\}]*)$/i);
     const refRegex = new RegExp(/\\ref\{([^\}]*)$/i);
@@ -308,3 +329,10 @@ function getEndCompletion() {
         cm.hintState = HintState.CLOSED;
     }
 }
+
+    return {
+        HintState: HintState,
+        getHinter: getHinter,
+        getEndCompletion: getEndCompletion
+    };
+}));

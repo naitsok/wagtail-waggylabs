@@ -3,7 +3,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from wagtail.admin import widgets
-from wagtail.admin.panels import FieldPanel, HelpPanel, MultiFieldPanel
+from wagtail.admin.panels import FieldPanel, HelpPanel, MultiFieldPanel, ObjectList, TabbedInterface
 from wagtail.models import Page
 from wagtail.fields import StreamField
 from wagtail.search import index
@@ -181,6 +181,9 @@ class BasePage(MetadataPageMixin, Page, HitCountMixin):
             ],
             heading=_('Label settings'),
         ),
+    ]
+
+    sidebar_panels = [
         MultiFieldPanel(
             [
                 FieldPanel('show_sidebar'),
@@ -189,6 +192,13 @@ class BasePage(MetadataPageMixin, Page, HitCountMixin):
             heading=_('Sidebar settings'),
         ),
     ]
+
+    edit_handler = TabbedInterface([
+        ObjectList(content_panels, heading=_('Content')),
+        ObjectList(sidebar_panels, heading=_('Sidebar')),
+        ObjectList(promote_panels, heading=_('Promote')),
+        ObjectList(settings_panels, heading=_('Settings'), classname="settings"),
+    ])
     
     # Parent page / subpage type rules
     # Empty parent_page_types prevents page creation in the

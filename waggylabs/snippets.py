@@ -1,4 +1,5 @@
 from wagtail.snippets.views.snippets import SnippetViewSet
+from waggylabs.models.comment import Comment
 
 
 class PostCategoryViewSet(SnippetViewSet):
@@ -35,3 +36,16 @@ class PostListPageViewSet(SnippetViewSet):
     menu_name = 'post_list_pages'
     menu_order = 300
     add_to_admin_menu = True
+
+
+class CommentViewSet(SnippetViewSet):
+    """View set to manage post comments in the Wagtail admin menu."""
+    model = Comment
+    icon = 'comment'
+    menu_label = 'Comments'
+    menu_name = 'comments'
+    menu_order = 350
+    add_to_admin_menu = True
+    list_display = ('get_author_display', 'post', 'is_approved', 'created_at', 'is_reply')
+    list_filter = ('is_approved', 'created_at', 'post')
+    search_fields = ('content', 'author_name', 'author_email')

@@ -1,3 +1,19 @@
+(function (root, factory) {
+    var lib = factory();
+    if (typeof exports === 'object' && typeof module !== 'undefined') {
+        module.exports = lib;
+    } else if (typeof define === 'function' && define.amd) {
+        define([], function() { return lib; });
+    }
+    if (typeof root !== 'undefined') {
+        for (var key in lib) {
+            if (Object.prototype.hasOwnProperty.call(lib, key)) {
+                root[key] = lib[key];
+            }
+        }
+    }
+}(typeof self !== 'undefined' ? self : this, function () {
+
 /*
  * Copyright (c) 2022-present Konstantin Tamarov.
  *
@@ -275,8 +291,9 @@ function processCite(cite) {
  */
 function emoji() {
     // from https://github.com/UziTech/marked-emoji/blob/main/src/index.js
-    options = {
-        emojis: getEmojis(),
+    var getEmojisLib = typeof getEmojis !== "undefined" ? getEmojis : (typeof window !== "undefined" ? window.getEmojis : null);
+    var options = {
+        emojis: getEmojisLib ? getEmojisLib() : {},
         unicode: true,
     };
   
@@ -376,12 +393,16 @@ function removeListStyleWhenCheckbox(htmlText) {
 */
 function renderMarkdown(text, mde) {
     // If the editor holds equation, \begin{equation} and \label{...} needs to be added if they are absent
-    text = updateTextIfEquation(text, mde);
+    var updateTextIfEquationLib = typeof updateTextIfEquation !== "undefined" ? updateTextIfEquation : (typeof window !== "undefined" ? window.updateTextIfEquation : null);
+    if (updateTextIfEquationLib) {
+        text = updateTextIfEquationLib(text, mde);
+    }
     
     var easymdeOptions = {};
     if (mde) { easymdeOptions = mde.options; }
     /* Similar to EasyMDE markdown(text) function but with addtional makedjs extensions */
-    if (marked) {
+    var markedLib = typeof marked !== "undefined" ? marked : (typeof window !== "undefined" ? window.marked : null);
+    if (markedLib) {
         // Initialize
         var markedOptions;
         if (easymdeOptions && easymdeOptions.renderingConfig && easymdeOptions.renderingConfig.markedOptions) {
@@ -418,13 +439,13 @@ function renderMarkdown(text, mde) {
         text = text.replace(/\\\$/g, "{{DOLLAR}}");
 
         // Set options
-        marked.setOptions(markedOptions);
+        markedLib.setOptions(markedOptions);
 
         // Set extensions
-        marked.use({ extensions: [inlineMath(), inlineMath2(), blockMath(), blockMath2(), beginMath(), refLabel(), citeLabel(), emoji()] });
+        markedLib.use({ extensions: [inlineMath(), inlineMath2(), blockMath(), blockMath2(), beginMath(), refLabel(), citeLabel(), emoji()] });
 
         // Convert the markdown to HTML
-        var htmlText = marked.parse(text);
+        var htmlText = markedLib.parse(text);
 
         // Replace $ back after parsing (there $...$ is replaced to \\(...\\))
         htmlText = htmlText.replace(/{{DOLLAR}}/g, "$");
@@ -443,3 +464,9 @@ function renderMarkdown(text, mde) {
         return htmlText;
     }
 }
+
+    return {
+        inlineMath: inlineMath,
+        renderMarkdown: renderMarkdown
+    };
+}));

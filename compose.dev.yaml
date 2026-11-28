@@ -16,10 +16,10 @@ services:
     build:
       context: .
       dockerfile: ./compose/dev/Dockerfile
-    image: waggylabs-site-dev
-    command: ./start.sh
+    entrypoint: [ "/bin/bash", "./compose/dev/entrypoint.sh" ]
+    command: [ "/bin/bash", "./compose/dev/start.sh" ]
     volumes:
-      - ./app/:/usr/src/app/
+      - .:/app
     ports:
       - "8000:8000"
     stdin_open: true

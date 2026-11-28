@@ -1,3 +1,19 @@
+(function (root, factory) {
+    var lib = factory();
+    if (typeof exports === 'object' && typeof module !== 'undefined') {
+        module.exports = lib;
+    } else if (typeof define === 'function' && define.amd) {
+        define([], function() { return lib; });
+    }
+    if (typeof root !== 'undefined') {
+        for (var key in lib) {
+            if (Object.prototype.hasOwnProperty.call(lib, key)) {
+                root[key] = lib[key];
+            }
+        }
+    }
+}(typeof self !== 'undefined' ? self : this, function () {
+
 /*
  * vim:sw=4 ts=4 et:
  * Copyright (c) 2015-present Torchbox Ltd.
@@ -10,6 +26,7 @@
  * 
  * Updated by Konstantin Tamarov for Waggy Labs to typeset MathJax.
  */
+
 
 /*
  * Used to initialize Easy MDE when Markdown blocks are used in StreamFields
@@ -254,10 +271,16 @@ function collectTypesetMarkdown(editor) {
  */
 function resetMathJax(previewElem) {
     var allMarkdownElem = document.getElementById("waggylabs-all-markdown");
-    if (allMarkdownElem) {
-        MathJax.typesetClear();
-        MathJax.texReset();
-        MathJax.typeset([allMarkdownElem, previewElem]);
+    if (allMarkdownElem && window.MathJax) {
+        if (typeof MathJax.typesetClear === "function") MathJax.typesetClear();
+        if (typeof MathJax.texReset === "function") MathJax.texReset();
+        if (typeof MathJax.typesetPromise === "function") {
+            MathJax.typesetPromise([allMarkdownElem, previewElem]).catch(function () {});
+        } else if (typeof MathJax.typeset === "function") {
+            try {
+                MathJax.typeset([allMarkdownElem, previewElem]);
+            } catch (err) {}
+        }
     }
 }
 
@@ -290,17 +313,26 @@ function toggleSideBySide(editor) {
         clearInterval(window.mathJaxTimer);
     }
     // Actually go to side-by-side mode
-    EasyMDE.toggleSideBySide(editor);
+    var EasyMDELib = typeof EasyMDE !== "undefined" ? EasyMDE : (typeof window !== "undefined" ? window.EasyMDE : null);
+    if (EasyMDELib) EasyMDELib.toggleSideBySide(editor);
 }
 
 function easymdeAttach(id, autodownload, minHeight, maxHeight, stexCombine, toolbar, statusbar) {
     var textArea = document.getElementById(id);
-    shortcuts = undefined;
+    var shortcuts = undefined;
     if (toolbar) {
         [toolbar, shortcuts] = createToolbar(toolbar);
     } 
 
-    var mde = new EasyMDE({
+    var EasyMDELib = typeof EasyMDE !== "undefined" ? EasyMDE : (typeof window !== "undefined" ? window.EasyMDE : null);
+    var CodeMirrorLib = typeof CodeMirror !== "undefined" ? CodeMirror : (typeof window !== "undefined" ? window.CodeMirror : null);
+
+    if (!EasyMDELib) {
+        console.error("EasyMDE is not loaded.");
+        return;
+    }
+
+    var mde = new EasyMDELib({
         element: textArea,
         autofocus: false,
         autoDownloadFontAwesome: autodownload, // autoDownloadFontAwesome,
@@ -308,7 +340,7 @@ function easymdeAttach(id, autodownload, minHeight, maxHeight, stexCombine, tool
         minHeight: minHeight,
         maxHeight: maxHeight,
         overlayMode: {
-            mode: CodeMirror.getMode({}, "stex"),
+            mode: CodeMirrorLib ? CodeMirrorLib.getMode({}, "stex") : null,
             combine: stexCombine,
         },
         renderingConfig: {
@@ -322,14 +354,21 @@ function easymdeAttach(id, autodownload, minHeight, maxHeight, stexCombine, tool
         unorderedListStyle: "-",
     });
     
+    var HintStateLib = typeof HintState !== "undefined" ? HintState : (typeof window !== "undefined" ? window.HintState : null);
+    var getHinterLib = typeof getHinter !== "undefined" ? getHinter : (typeof window !== "undefined" ? window.getHinter : null);
+    var getEndCompletionLib = typeof getEndCompletion !== "undefined" ? getEndCompletion : (typeof window !== "undefined" ? window.getEndCompletion : null);
+    var renderMarkdownLib = typeof renderMarkdown !== "undefined" ? renderMarkdown : (typeof window !== "undefined" ? window.renderMarkdown : null);
+
     mde.options.previewRender = (plainText, preview) => {
-        return renderMarkdown(plainText, mde);
+        return renderMarkdownLib ? renderMarkdownLib(plainText, mde) : plainText;
     };
     mde.render();
 
     // Save the codemirror instance on the original html element for later use.
     mde.element.codemirror = mde.codemirror;
-    mde.codemirror.hintState = HintState.CLOSED;
+    if (HintStateLib) {
+        mde.codemirror.hintState = HintStateLib.CLOSED;
+    }
 
     mde.codemirror.on("change", () => {
         document.getElementById(id).value = mde.value();
@@ -338,18 +377,23 @@ function easymdeAttach(id, autodownload, minHeight, maxHeight, stexCombine, tool
     mde.codemirror.on("keyup", (cm, event) => {
         const ignoreKeys = ["Meta", "Alt", "Control", "F1", "F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10", "F11", "F12", "ArrowUp", "ArrowLeft", "ArrowRight", "ArrowDown", "ContextMenu", " ", "Enter", "Shift", "CapsLock", "Tab", "Delete", "Home", "PrintScreen", "PageUp", "PageDown", "NumLock", "Insert", "Escape", undefined]; //"Backspace", 
         if (!ignoreKeys.includes(event.key)) {
-            if (mde.codemirror.hintState === HintState.CLOSED) {
-                CodeMirror.showHint(cm, getHinter(),
-                    { 
-                        completeSingle: false,
-                        closeCharacters: RegExp(/[\s()\[\]{};:>]/),
-                    });
+            if (HintStateLib && mde.codemirror.hintState === HintStateLib.CLOSED && getHinterLib) {
+                if (CodeMirrorLib && CodeMirrorLib.showHint) {
+                    CodeMirrorLib.showHint(cm, getHinterLib(),
+                        { 
+                            completeSingle: false,
+                            closeCharacters: RegExp(/[\s()\[\]{};:>]/),
+                        });
+                }
             }
         }
     });
-    // const completionFunction = getEndCompletion();
+
     mde.codemirror.on("endCompletion", () => {
-        getEndCompletion()(mde.codemirror);
+        if (getEndCompletionLib) {
+            const fn = getEndCompletionLib();
+            if (typeof fn === "function") fn(mde.codemirror);
+        }
     });
 
     // Attach the mde object to the text area.
@@ -382,3 +426,14 @@ document.addEventListener('wagtail:tab-changed', () => {
         );
     });
 });
+
+    return {
+        easymdeAttach: easymdeAttach,
+        createToolbar: createToolbar,
+        updateTextIfEquation: updateTextIfEquation,
+        collectTypesetMarkdown: collectTypesetMarkdown,
+        resetMathJax: resetMathJax,
+        togglePreview: togglePreview,
+        toggleSideBySide: toggleSideBySide
+    };
+}));

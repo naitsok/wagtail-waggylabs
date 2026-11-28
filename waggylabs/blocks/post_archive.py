@@ -86,8 +86,8 @@ class PostArchiveItemBlock(StructBlock):
                 .live().dates('first_published_at', value['archive_period'], order=value['order_by'])
         
             if value['archives_number'] > 0 and archive_query.count() > value['archives_number']:
-                archive_query = archive_query[0:value['archives_number']]
                 more_archives_query = archive_query[value['archives_number']:]
+                archive_query = archive_query[0:value['archives_number']]
             
         value['archives'] = archive_query
         value['more_archives'] = more_archives_query

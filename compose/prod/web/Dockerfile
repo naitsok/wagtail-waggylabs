@@ -1,26 +1,36 @@
-# syntax=docker/dockerfile:1
-
 ARG PYTHON_VERSION=3.14
+
+####################
+# FRONTEND BUILDER #
+####################
+
+FROM node:22-bookworm-slim AS frontend-builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY frontend ./frontend
+COPY waggylabs/static ./waggylabs/static
+RUN npm run build
+
 
 ###########
 # BUILDER #
 ###########
 
 # pull official base image
-FROM python:${PYTHON_VERSION}-slim-bookworm as builder
+FROM python:${PYTHON_VERSION}-slim-bookworm AS builder
 
 # set work directory
 WORKDIR /app
 
 # set environment variables
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
 # install system dependencies
 RUN apt-get update --yes --quiet && apt-get install --yes --quiet --no-install-recommends \
   build-essential \
   libpq-dev \
-  libmariadb-dev \
   libjpeg62-turbo-dev \
   zlib1g-dev \
   libwebp-dev
@@ -37,15 +47,13 @@ RUN pip wheel --no-cache-dir --no-deps --wheel-dir /app/wheels -r requirements.t
 # FINAL #
 #########
 
-FROM python:${PYTHON_VERSION}-slim-bookworm as base
+FROM python:${PYTHON_VERSION}-slim-bookworm AS base
 
 # create directory for the app user
 RUN mkdir -p /home/app
 
 # create the app user
 RUN addgroup --system app && useradd -r -u 101 -g app app
-# adduser --system --group app
-# RUN useradd -r -u 101 -g app app
 
 # create the appropriate directories
 ENV HOME=/home/app
@@ -55,15 +63,12 @@ RUN mkdir $APP_HOME/staticfiles
 RUN mkdir $APP_HOME/mediafiles
 WORKDIR $APP_HOME
 
-# Install system packages required by Wagtail and Django.
-# https://github.com/wagtail/wagtail/blob/main/wagtail/project_template/Dockerfile
+# Install runtime system packages required by Wagtail and Django.
 RUN apt-get update --yes --quiet && apt-get install --yes --quiet --no-install-recommends \
-  build-essential \
-  libpq-dev \
-  libmariadb-dev \
-  libjpeg62-turbo-dev \
-  zlib1g-dev \
-  libwebp-dev
+  libpq5 \
+  libjpeg62-turbo \
+  zlib1g \
+  libwebp7
 RUN apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
@@ -85,11 +90,9 @@ RUN chmod +x  $APP_HOME/start.sh
 
 # copy project
 COPY ./waggylabs ./waggylabs
+COPY --from=frontend-builder /app/waggylabs/static/waggylabs/js/bundle.js $APP_HOME/waggylabs/static/waggylabs/js/bundle.js
 COPY ./waggylabs_site ./waggylabs_site
 COPY ./manage.py ./manage.py
-
-# run collectstatic
-# RUN python manage.py collectstatic --noinput
 
 # chown all the files to the app user
 RUN chown -R app:app $APP_HOME
@@ -97,5 +100,6 @@ RUN chown -R app:app $APP_HOME
 # change to the app user
 USER app
 
-# run entrypoint.prod.sh
+# run entrypoint.sh
 ENTRYPOINT ["/home/app/web/entrypoint.sh"]
+CMD ["./start.sh"]

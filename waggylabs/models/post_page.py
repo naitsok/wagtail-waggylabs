@@ -3,10 +3,13 @@ from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
+from captcha.helpers import captcha_image_url
+from captcha.models import CaptchaStore
+
 from modelcluster.fields import ParentalManyToManyField
 from modelcluster.contrib.taggit import ClusterTaggableManager
 
-from wagtail.admin.panels import FieldPanel, InlinePanel
+from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, ObjectList, TabbedInterface
 from wagtail.fields import StreamField
 from wagtail.search import index
 
@@ -24,7 +27,7 @@ class PostPage(BasePage):
     page_description = ('Post page keeps posts content, such as blog posts or '
                         'news posts. It has series functionality to combine posts '
                         'within series of topic-related posts.')
-    template = 'waggylabs/pages/base_page.html'
+    template = 'waggylabs/pages/post_page.html'
     
     # Common fields
     show_in_menus_default = False
@@ -50,6 +53,75 @@ class PostPage(BasePage):
         help_text=None,
         blank=True,
     )
+    enable_comments = models.BooleanField(
+        default=True,
+        verbose_name=_('Enable comments'),
+        help_text=_('Enable or disable comments for this post.'),
+    )
+    moderate_comments = models.BooleanField(
+        default=True,
+        verbose_name=_('Moderate comments'),
+        help_text=_('Require moderator approval before comments are published.'),
+    )
+    require_comment_email = models.BooleanField(
+        default=True,
+        verbose_name=_('Require email'),
+        help_text=_('Require email address for anonymous comments.'),
+    )
+    staff_badge_style = models.CharField(
+        max_length=30,
+        choices=[
+            ('bg-primary', _('Primary (Blue)')),
+            ('bg-secondary', _('Secondary (Gray)')),
+            ('bg-success', _('Success (Green)')),
+            ('bg-danger', _('Danger (Red)')),
+            ('bg-warning text-dark', _('Warning (Yellow)')),
+            ('bg-info text-dark', _('Info (Cyan)')),
+            ('bg-dark', _('Dark')),
+            ('none', _('No badge')),
+        ],
+        default='bg-primary',
+        verbose_name=_('Staff badge style'),
+        help_text=_('Bootstrap badge style for staff/admin comments.'),
+    )
+    user_badge_style = models.CharField(
+        max_length=30,
+        choices=[
+            ('bg-secondary', _('Secondary (Gray)')),
+            ('bg-primary', _('Primary (Blue)')),
+            ('bg-success', _('Success (Green)')),
+            ('bg-danger', _('Danger (Red)')),
+            ('bg-warning text-dark', _('Warning (Yellow)')),
+            ('bg-info text-dark', _('Info (Cyan)')),
+            ('bg-dark', _('Dark')),
+            ('none', _('No badge')),
+        ],
+        default='none',
+        verbose_name=_('Registered user badge style'),
+        help_text=_('Bootstrap badge style for logged-in user comments.'),
+    )
+    comment_button_style = models.CharField(
+        max_length=30,
+        choices=[
+            ('btn-primary', _('Primary (Blue)')),
+            ('btn-secondary', _('Secondary (Gray)')),
+            ('btn-success', _('Success (Green)')),
+            ('btn-danger', _('Danger (Red)')),
+            ('btn-warning', _('Warning (Yellow)')),
+            ('btn-info', _('Info (Cyan)')),
+            ('btn-dark', _('Dark')),
+            ('btn-outline-primary', _('Outline Primary')),
+            ('btn-outline-secondary', _('Outline Secondary')),
+            ('btn-outline-success', _('Outline Success')),
+            ('btn-outline-danger', _('Outline Danger')),
+            ('btn-outline-warning', _('Outline Warning')),
+            ('btn-outline-info', _('Outline Info')),
+            ('btn-outline-dark', _('Outline Dark')),
+        ],
+        default='btn-primary',
+        verbose_name=_('Comment button style'),
+        help_text=_('Bootstrap button style for the Post Comment and Submit Reply buttons.'),
+    )
     
     # Search index configuration
 
@@ -70,7 +142,27 @@ class PostPage(BasePage):
         FieldPanel('tags'),
         InlinePanel('post_categories', label=_('Categories'))
     ]
-    settings_panels = BasePage.settings_panels
+    comment_panels = [
+        MultiFieldPanel(
+            [
+                FieldPanel('enable_comments'),
+                FieldPanel('moderate_comments'),
+                FieldPanel('require_comment_email'),
+                FieldPanel('staff_badge_style'),
+                FieldPanel('user_badge_style'),
+                FieldPanel('comment_button_style'),
+            ],
+            heading=_('Comment Settings'),
+        ),
+    ]
+
+    edit_handler = TabbedInterface([
+        ObjectList(content_panels, heading=_('Content')),
+        ObjectList(BasePage.sidebar_panels, heading=_('Sidebar')),
+        ObjectList(comment_panels, heading=_('Comments')),
+        ObjectList(promote_panels, heading=_('Promote')),
+        ObjectList(BasePage.settings_panels, heading=_('Settings'), classname="settings"),
+    ])
     
     # Parent page / subpage type rules
     
@@ -194,7 +286,23 @@ class PostPage(BasePage):
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
         context.update(self.sibling_posts())
+        
+        top_level_comments = self.comments.filter(
+            is_approved=True, parent__isnull=True
+        ).prefetch_related('replies').order_by('created_at')
+        
+        try:
+            captcha_key = CaptchaStore.generate_key()
+            captcha_url = captcha_image_url(captcha_key)
+        except Exception:
+            captcha_key = ''
+            captcha_url = ''
+
         context.update({
             'post_list_page': self.post_list_page,
+            'approved_comments': top_level_comments,
+            'comment_count': self.comments.filter(is_approved=True).count(),
+            'captcha_key': captcha_key,
+            'captcha_url': captcha_url,
         })
         return context

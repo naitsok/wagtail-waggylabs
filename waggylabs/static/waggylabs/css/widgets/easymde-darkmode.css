@@ -1,47 +1,47 @@
 .EasyMDEContainer .CodeMirror {
-    background-color: var(--w-color-surface-field);
-    color: var(--w-color-text-context);
-    border: 1px solid var(--w-color-border-field-default) !important;
+    background-color: var(--w-color-surface-field, var(--bs-body-bg, #212529));
+    color: var(--w-color-text-context, var(--bs-body-color, #f8f9fa));
+    border: 1px solid var(--w-color-border-field-default, var(--bs-border-color, #495057)) !important;
 }
 
 .EasyMDEContainer .editor-toolbar, .EasyMDEContainer .editor-preview-side {
-    border-color: var(--w-color-border-field-default);
+    border-color: var(--w-color-border-field-default, var(--bs-border-color, #495057));
 }
 
 
 .EasyMDEContainer .CodeMirror .cm-s-easymde {
-    border-color: var(--w-color-border-field-default);
+    border-color: var(--w-color-border-field-default, var(--bs-border-color, #495057));
 }
 
 .EasyMDEContainer:hover .CodeMirror, .EasyMDEContainer .CodeMirror-focused, .EasyMDEContainer:hover .editor-toolbar {
-    border-color: var(--w-color-border-field-hover) !important;
+    border-color: var(--w-color-border-field-hover, var(--bs-border-color-translucent, #6c757d)) !important;
 }
 
 .EasyMDEContainer .editor-toolbar > * {
-    color: var(--w-color-text-context);
+    color: var(--w-color-text-context, var(--bs-body-color, #f8f9fa));
 }
 
 .EasyMDEContainer .CodeMirror-cursor {
-    border-left-color: var(--w-color-text-context);
+    border-left-color: var(--w-color-text-context, var(--bs-body-color, #f8f9fa));
 }
 
 .EasyMDEContainer .CodeMirror-selected {
-    background-color: var(--w-color-text-context);
+    background-color: var(--w-color-text-context, var(--bs-body-color, #f8f9fa));
     opacity: 0.6;
 }
 
 .EasyMDEContainer .CodeMirror-gutters {
-    background-color: var(--w-color-surface-field);
-    border-right-color: var(--w-color-border-field-default);
+    background-color: var(--w-color-surface-field, var(--bs-body-bg, #212529));
+    border-right-color: var(--w-color-border-field-default, var(--bs-border-color, #495057));
 }
 
 .EasyMDEContainer .editor-toolbar > .active, .editor-toolbar > button:hover {
-    background-color: var(--w-color-surface-field);
-    color: var(--w-color-text-context);
+    background-color: var(--w-color-surface-field, var(--bs-secondary-bg, #343a40));
+    color: var(--w-color-text-context, var(--bs-body-color, #f8f9fa));
 }
 
 .EasyMDEContainer .cm-url, .EasyMDEContainer .cm-link, .EasyMDEContainer .cm-image {
-    color: var(--w-color-text-link-default);
+    color: var(--w-color-text-link-default, var(--bs-link-color, #0d6efd));
 }
 
 .EasyMDEContainer .cm-link {
@@ -49,17 +49,17 @@
 }
 
 .EasyMDEContainer .cm-s-easymde .cm-comment {
-    background-color: var(--w-color-border-furniture);
-    color: var(--w-color-text-context);
+    background-color: var(--w-color-border-furniture, var(--bs-secondary-bg, #343a40));
+    color: var(--w-color-text-context, var(--bs-body-color, #f8f9fa));
 }
 
-.EasyMDEContainer .CodeMirror-fullscreen, .EasyMDEContainer .editor-toolbar.fullscreen, .EasyMDEContainer .editor-preview {
-    background-color: var(--w-color-surface-field) !important;
-    color: var(--w-color-text-context) !important;
+.EasyMDEContainer .CodeMirror-fullscreen, .EasyMDEContainer .editor-toolbar.fullscreen, .EasyMDEContainer .editor-preview, .EasyMDEContainer .editor-preview-side {
+    background-color: var(--w-color-surface-field, var(--bs-body-bg, #212529)) !important;
+    color: var(--w-color-text-context, var(--bs-body-color, #f8f9fa)) !important;
 }
 
 .EasyMDEContainer .editor-preview pre {
-    background-color: var(--w-color-black-20);
+    background-color: var(--w-color-black-20, rgba(0, 0, 0, 0.2));
     padding: 1em;
 }
 

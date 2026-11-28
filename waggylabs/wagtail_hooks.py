@@ -5,7 +5,7 @@ from django.utils.safestring import mark_safe
 from wagtail import hooks
 from wagtail.snippets.models import register_snippet
 
-from waggylabs.models import PostCategory, PostPage, PostListPage
+from waggylabs.models import PostCategory, PostPage, PostListPage, Comment
 from waggylabs.models.post_tags import TagProxy
 from waggylabs.snippets import *
 
@@ -14,6 +14,7 @@ register_snippet(PostListPage, viewset=PostListPageViewSet)
 register_snippet(PostPage, viewset=PostPageViewSet)
 register_snippet(PostCategory, viewset=PostCategoryViewSet)
 register_snippet(TagProxy, viewset=PostPageTagViewSet)
+register_snippet(Comment, viewset=CommentViewSet)
 
 
 @hooks.register("register_icons")
@@ -59,19 +60,19 @@ def global_editor_js():
     """Loads and initializes MathJax when Pages are edited in the Admin."""
     mathjax_js= (
         # below not needed for now as just using default MathJax inpu processor
-        """<script>
+        r"""<script>
         window.MathJax = {
             loader: {
-                load: ['[tex]/autoload'],
+                load: ['[tex]/autoload', '[tex]/physics'],
             },
             tex: {
-                packages: {"[+]": ["autoload"]},
+                packages: {"[+]": ["autoload", "physics"]},
                 tags: "ams",
-                inlineMath: [["\\\\(", "\\\\)"]],
+                inlineMath: [["\\(", "\\)"]],
             },
         };
-        </script>\n
-        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>\n"""
+        </script>
+        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>"""
     )
     return mark_safe(mathjax_js)
 

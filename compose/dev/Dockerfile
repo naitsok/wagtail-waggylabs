@@ -5,7 +5,7 @@
 # https://docs.docker.com/engine/reference/builder/
 
 ARG PYTHON_VERSION=3.14
-FROM python:${PYTHON_VERSION}-slim-bookworm as base
+FROM python:${PYTHON_VERSION}-slim-bookworm AS base
 
 # Prevents Python from writing pyc files.
 ENV PYTHONDONTWRITEBYTECODE=1
@@ -20,7 +20,6 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     apt-get update --yes --quiet && apt-get install --yes --quiet --no-install-recommends \
     build-essential \
     libpq-dev \
-    default-libmysqlclient-dev \
     libjpeg62-turbo-dev \
     zlib1g-dev \
     libwebp-dev
@@ -52,4 +51,4 @@ EXPOSE 8000
 ENTRYPOINT ["./entrypoint.sh"]
 
 # Run the application.
-# CMD gunicorn 'waggylabs_site.wsgi' --bind=0.0.0.0:8000
+CMD ["./start.sh"]

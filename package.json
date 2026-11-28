@@ -1,0 +1,20 @@
+{
+  "name": "wagtail-waggylabs",
+  "version": "1.2.2",
+  "description": "Frontend scripts for WaggyLabs",
+  "private": true,
+  "scripts": {
+    "build": "esbuild frontend/index.js --bundle --minify --outfile=waggylabs/static/waggylabs/js/bundle.js",
+    "watch": "esbuild frontend/index.js --bundle --watch --outfile=waggylabs/static/waggylabs/js/bundle.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@hotwired/stimulus": "^3.2.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^31.0.1",
+    "vitest": "^3.2.7"
+  }
+}

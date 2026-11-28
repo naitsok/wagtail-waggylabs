@@ -11,6 +11,9 @@ __pycache__/
 /mediafiles
 /app
 
+# nodejs stuff
+/node_modules
+
 # Local files
 *.sqlite3
 /obj

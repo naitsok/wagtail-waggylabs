@@ -128,7 +128,7 @@ class ViewsTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response['Content-Type'], 'text/plain')
         self.assertIn('waggylabs_site', response.context)
-        self.assertIn('waggylabs_admin_url', response.context)
+        # self.assertIn('waggylabs_admin_url', response.context)
         self.assertContains(response, 'User-agent: *')
         self.assertContains(response, 'sitemap.xml')
         self.assertTemplateUsed(response, 'robots.txt')

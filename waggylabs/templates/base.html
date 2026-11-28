@@ -261,6 +261,7 @@
     {% if not site_settings.site_theme or site_settings.theme_supports_color_mode %}
     <script src="{% static 'waggylabs/js/color-mode.js' %}"></script>
     {% endif %}
+    <script type="module" src="{% static 'waggylabs/js/bundle.js' %}"></script>
     {% block js %}
     {# Overwrite this in templates to add extra javascript #}
     {% endblock %}

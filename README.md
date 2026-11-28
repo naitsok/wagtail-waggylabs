@@ -1,7 +1,7 @@
-[![PyPI](https://img.shields.io/badge/PyPI-v1.2.1-orange)](https://pypi.org/project/wagtail-waggylabs/)
+[![PyPI](https://img.shields.io/badge/PyPI-v1.2.2-orange)](https://pypi.org/project/wagtail-waggylabs/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-# Wagtail-Waggylabs 1.2.1
+# Wagtail-Waggylabs 1.2.2
 
 Waggylabs 1.2.x was updated to use Wagtail 7.x and it was not tested with earlier Wagtail versions. For For use with Wagtail 6, use Waggylabs 1.1.x. For use with Wagtail 5.2, use Waggylabs 1.0.x.
 
@@ -306,6 +306,12 @@ The following list shows the important settings of different packages used in Wa
 
 ## Changelog
 
+### Version 1.2.2
+
+- Added comments to posts with Stimulus framework.
+- Fixed bugs with search.
+- Added more tests with Gemini 4 Neon and tests for frontend.
+
 ### Version 1.2.1
 
 - Updated to Wagtail 7.4.x.
@@ -364,5 +370,4 @@ Initial release with the main features presented in the "Features" section on to
 
 ## Future plans
 
-1. [Stimulus](https://stimulus.hotwired.dev/) for the frontend.
-2. Comments for posts.
+1. Keeping up-to-date with [Wagtail](https://wagtail.org).

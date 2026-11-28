@@ -52,7 +52,7 @@ function initTable(id, tableOptions) {
     };
     const getHeight = () => {
         let htCoreHeight = 0;
-        tableParent.find('.htCore').each(function() {
+        tableParent.find('.htCore').each(function () {
             htCoreHeight += $(this).height();
         });
         return htCoreHeight + tableParent.find('[data-field]').first().height();
@@ -65,12 +65,12 @@ function initTable(id, tableOptions) {
     const resizeTargets = [`#${containerId}`, '.wtHider', '.wtHolder'];
     const resizeHeight = (height) => {
         const currTable = $('#' + id);
-        $.each(resizeTargets, function() {
+        $.each(resizeTargets, function () {
             currTable.closest('[data-field]').find(this).height(height);
         });
     };
     function resizeWidth(width) {
-        $.each(resizeTargets, function() {
+        $.each(resizeTargets, function () {
             $(this).width(width);
         });
         const field = $('.w-field--table_input');
@@ -128,14 +128,20 @@ function initTable(id, tableOptions) {
             for (let col in data[row]) {
                 var cell = hot.getCell(row, col);
                 if (data[row][col] && cell) {
-                    MathJax.typesetClear([cell]);
+                    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([cell]);
                     // removal of <p></p> elemens is needed for correct display of cell data
                     cell.innerHTML = renderMarkdown(data[row][col], {}).replace(/\<p\>/g, "").replace(/\<\/p\>/g, "");
-                    try {
-                        MathJax.typeset([cell]);
-                    }
-                    catch (error) {
-                        console.error("MathJax error in table cell which does not prevent functioning\n" + error);
+                    if (window.MathJax && MathJax.typesetPromise) {
+                        MathJax.typesetPromise([cell]).catch(function (error) {
+                            console.error("MathJax error in table cell which does not prevent functioning\n" + error);
+                        });
+                    } else if (window.MathJax && MathJax.typeset) {
+                        try {
+                            MathJax.typeset([cell]);
+                        }
+                        catch (error) {
+                            console.error("MathJax error in table cell which does not prevent functioning\n" + error);
+                        }
                     }
                 }
             }
@@ -143,16 +149,22 @@ function initTable(id, tableOptions) {
     }
 
     const typesetCell = (cell, row, col, prop, value, cellProps) => {
-        if (hot && MathJax && MathJax.typesetClear && MathJax.typeset ) {
-            MathJax.typesetClear([cell]);
+        if (hot && window.MathJax) {
+            if (MathJax.typesetClear) MathJax.typesetClear([cell]);
             if (value) {
                 // removal of <p></p> elemens is needed for correct display of cell data
                 cell.innerHTML = renderMarkdown(value, {}).replace(/\<p\>/g, "").replace(/\<\/p\>/g, "");
-                try {
-                    MathJax.typeset([cell]);
-                }
-                catch (error) {
-                    console.error("MathJax error in table cell which does not prevent functioning\n" + error);
+                if (MathJax.typesetPromise) {
+                    MathJax.typesetPromise([cell]).catch(function (error) {
+                        console.error("MathJax error in table cell which does not prevent functioning\n" + error);
+                    });
+                } else if (MathJax.typeset) {
+                    try {
+                        MathJax.typeset([cell]);
+                    }
+                    catch (error) {
+                        console.error("MathJax error in table cell which does not prevent functioning\n" + error);
+                    }
                 }
             }
         }
@@ -188,27 +200,27 @@ function initTable(id, tableOptions) {
         });
 
         if (hot.getPlugin('mergeCells').isEnabled()) {
-        const collection = hot.getPlugin('mergeCells').mergedCellsCollection;
+            const collection = hot.getPlugin('mergeCells').mergedCellsCollection;
 
-        collection.mergedCells.forEach((merge) => {
-            mergeCells.push({
-                row: merge.row,
-                col: merge.col,
-                rowspan: merge.rowspan,
-                colspan: merge.colspan,
+            collection.mergedCells.forEach((merge) => {
+                mergeCells.push({
+                    row: merge.row,
+                    col: merge.col,
+                    rowspan: merge.rowspan,
+                    colspan: merge.colspan,
+                });
             });
-        });
         }
 
         hiddenStreamInput.val(JSON.stringify({
-                data: hot.getData(),
-                cell: cell,
-                mergeCells: mergeCells,
-                first_row_is_table_header: tableHeader.val(),
-                first_col_is_header: colHeader.val(),
-                table_header_choice: headerChoice.val(),
-                table_caption: tableCaption.val(),
-            }),
+            data: hot.getData(),
+            cell: cell,
+            mergeCells: mergeCells,
+            first_row_is_table_header: tableHeader.val(),
+            first_col_is_header: colHeader.val(),
+            table_header_choice: headerChoice.val(),
+            table_caption: tableCaption.val(),
+        }),
         );
     };
 
@@ -259,7 +271,7 @@ function initTable(id, tableOptions) {
     headerChoice.on('change', () => { // addEventListener
         persist();
     });
-    
+
     tableCaption.on('change', () => { // addEventListener
         persist();
     });

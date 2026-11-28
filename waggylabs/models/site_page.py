@@ -1,6 +1,6 @@
 from django.utils.translation import gettext_lazy as _
 
-from wagtail.admin.panels import FieldPanel
+from wagtail.admin.panels import FieldPanel, ObjectList, TabbedInterface
 from wagtail.fields import StreamField
 from wagtail.search import index
 
@@ -47,6 +47,13 @@ class SitePage(BasePage, MenuPageMixin):
         menupage_panel,
     ]
     settings_panels = BasePage.settings_panels
+
+    edit_handler = TabbedInterface([
+        ObjectList(content_panels, heading=_('Content')),
+        ObjectList(BasePage.sidebar_panels, heading=_('Sidebar')),
+        ObjectList(promote_panels, heading=_('Promote')),
+        ObjectList(settings_panels, heading=_('Settings'), classname="settings"),
+    ])
     
     # Parent page / subpage type rules
     

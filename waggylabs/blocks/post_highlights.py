@@ -61,7 +61,7 @@ class PostHighlightsItemBlock(StructBlock):
     def render(self, value, context=None):
         post_page_model = apps.get_model('waggylabs', 'PostPage')
         post_query = None
-        if 'post_page_list' in value and value['post_page_list']:
+        if 'post_list_page' in value and value['post_list_page']:
             post_query = post_page_model.objects.descendant_of(value['post_list_page']).live()
         else:
             post_query = post_page_model.objects.live()

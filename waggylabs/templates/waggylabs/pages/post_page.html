@@ -1,9 +1,12 @@
-{% extends 'pages/base_page.html' %}
+{% extends "waggylabs/pages/base_page.html" %}
 
 {% load wagtailcore_tags %}
 
 {% block content %}
 
+<h1 class="{{ page.title_style }}">{{ page.title }}</h1>
 {% include_block page.body %}
+
+{% include "waggylabs/components/comments.html" %}
 
 {% endblock content %}

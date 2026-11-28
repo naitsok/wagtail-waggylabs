@@ -32,6 +32,7 @@ until postgres_ready || [ $seconds -eq 0 ]; do
 done
 if [ $seconds = 0 ]; then
 	>&2 echo 'PostgreSQL is unavailable'
+	exit 1
 else
 	>&2 echo 'PostgreSQL is available'
 fi

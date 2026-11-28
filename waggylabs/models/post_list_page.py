@@ -6,7 +6,7 @@ from django.utils.dateformat import DateFormat
 from django.utils.formats import date_format
 from django.utils.translation import gettext_lazy as _
 
-from wagtail.admin.panels import FieldPanel
+from wagtail.admin.panels import FieldPanel, ObjectList, TabbedInterface
 from wagtail.contrib.routable_page.models import RoutablePageMixin, re_path
 from wagtail.fields import StreamField
 from wagtail.search import index
@@ -58,6 +58,13 @@ class PostListPage(RoutablePageMixin, BasePage, MenuPageMixin):
         menupage_panel,
     ]
     settings_panels = BasePage.settings_panels
+
+    edit_handler = TabbedInterface([
+        ObjectList(content_panels, heading=_('Content')),
+        ObjectList(BasePage.sidebar_panels, heading=_('Sidebar')),
+        ObjectList(promote_panels, heading=_('Promote')),
+        ObjectList(settings_panels, heading=_('Settings'), classname="settings"),
+    ])
     
     # Parent page / subpage type rules
     
