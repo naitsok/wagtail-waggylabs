@@ -306,6 +306,10 @@ The following list shows the important settings of different packages used in Wa
 
 ## Changelog
 
+### Version 1.3.0
+
+- Updated to Wagtail 8.1 and Django 6.1.
+
 ### Version 1.2.2
 
 - Added comments to posts with Stimulus framework.
