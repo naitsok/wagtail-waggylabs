@@ -1,9 +1,9 @@
-[![PyPI](https://img.shields.io/badge/PyPI-v1.2.2-orange)](https://pypi.org/project/wagtail-waggylabs/)
+[![PyPI](https://img.shields.io/badge/PyPI-v1.3.0-orange)](https://pypi.org/project/wagtail-waggylabs/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-# Wagtail-Waggylabs 1.2.2
+# Wagtail-Waggylabs 1.3.0
 
-Waggylabs 1.2.x was updated to use Wagtail 7.x and it was not tested with earlier Wagtail versions. For For use with Wagtail 6, use Waggylabs 1.1.x. For use with Wagtail 5.2, use Waggylabs 1.0.x.
+Waggylabs 1.3.x was updated to use Wagtail 8.1+ and Django 6.1+. For use with Wagtail 7.x, use Waggylabs 1.2.x. For use with Wagtail 6, use Waggylabs 1.1.x. For use with Wagtail 5.2, use Waggylabs 1.0.x.
 
 WaggyLabs is a [Django](https://docs.djangoproject.com/) and [Wagtail CMS](https://wagtail.org/>) app for scientific blogs and research group websites. Check the [demo page](https://ktamarov.com/waggylabs-demo) to see most of the features.
 

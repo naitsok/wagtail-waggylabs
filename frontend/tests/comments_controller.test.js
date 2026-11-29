@@ -58,7 +58,9 @@ const BASE_HTML = `
 `
 
 function flushPromises() {
-  return new Promise((resolve) => setTimeout(resolve, 20))
+  return new Promise((resolve) =>
+    setTimeout(() => requestAnimationFrame(() => resolve()), 0)
+  )
 }
 
 describe("CommentsController", () => {

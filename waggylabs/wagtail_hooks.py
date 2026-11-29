@@ -72,7 +72,7 @@ def global_editor_js():
             },
         };
         </script>
-        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>"""
+        <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>"""
     )
     return mark_safe(mathjax_js)
 

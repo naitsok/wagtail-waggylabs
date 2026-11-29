@@ -47,7 +47,7 @@ class MarkdownTextarea(forms.Textarea):
 
     def _get_media_js(self):
         return (
-            "https://cdn.jsdelivr.net/highlight.js/latest/highlight.min.js", # for code highlighting
+            "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11/highlight.min.js", # for code highlighting
             "waggylabs/vendor/marked/marked.min.js", # for custom markdown to avoid parsing LaTex equations
             "waggylabs/vendor/codemirror/codemirror.min.js", # For latex highlighting
             "waggylabs/vendor/codemirror/mode/stex/stex.js", # For latex highlighting
@@ -64,7 +64,7 @@ class MarkdownTextarea(forms.Textarea):
     @property
     def media(self):
         css = (
-            "https://cdn.jsdelivr.net/highlight.js/latest/styles/github.min.css", # for code highlighting
+            "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css", # for code highlighting
             "waggylabs/vendor/codemirror/codemirror.min.css",
             "waggylabs/vendor/codemirror/addon/hint/show-hint.css",
             "waggylabs/vendor/easymde/easymde.min.css",
@@ -111,7 +111,7 @@ class MarkdownTextarea(WidgetWithScript, forms.widgets.Textarea):
         return forms.Media(
             css={
                 "all": (
-                    "https://cdn.jsdelivr.net/highlight.js/latest/styles/github.min.css", # for code highlighting
+                    "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/styles/github.min.css", # for code highlighting
                     "waggylabs/vendor/codemirror/codemirror.min.css",
                     "waggylabs/vendor/codemirror/addon/hint/show-hint.css",
                     "waggylabs/vendor/easymde/easymde.min.css",
@@ -121,7 +121,7 @@ class MarkdownTextarea(WidgetWithScript, forms.widgets.Textarea):
                 )
             },
             js=(
-                "https://cdn.jsdelivr.net/highlight.js/latest/highlight.min.js", # for code highlighting
+                "https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.12.0/highlight.min.js", # for code highlighting
                 "waggylabs/vendor/marked/marked.min.js", # for custom markdown to avoid parsing LaTex equations
                 "waggylabs/vendor/codemirror/codemirror.min.js", # For latex highlighting
                 "waggylabs/vendor/codemirror/mode/stex/stex.js", # For latex highlighting

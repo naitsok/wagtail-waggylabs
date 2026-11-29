@@ -9,8 +9,9 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci
 COPY frontend ./frontend
+COPY scripts ./scripts
 COPY waggylabs/static ./waggylabs/static
-RUN npm run build
+RUN npm run build && npm run build:vendor
 
 
 ###########
@@ -91,6 +92,7 @@ RUN chmod +x  $APP_HOME/start.sh
 # copy project
 COPY ./waggylabs ./waggylabs
 COPY --from=frontend-builder /app/waggylabs/static/waggylabs/js/bundle.js $APP_HOME/waggylabs/static/waggylabs/js/bundle.js
+COPY --from=frontend-builder /app/waggylabs/static/waggylabs/vendor $APP_HOME/waggylabs/static/waggylabs/vendor
 COPY ./waggylabs_site ./waggylabs_site
 COPY ./manage.py ./manage.py
 

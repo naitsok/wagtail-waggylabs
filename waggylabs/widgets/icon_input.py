@@ -61,7 +61,7 @@ class IconInput(forms.TextInput):
             ],
             css={"all": [
                 "waggylabs/vendor/autocomp/autocomp.min.css",
-                "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css",
+                "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css",
                 ]},
         )
         

@@ -2,18 +2,14 @@ import { Application } from "@hotwired/stimulus"
 import CommentsController from "./controllers/comments_controller.js"
 
 // EasyMDE and CodeMirror vendor & widget JS dependencies
+// ./vendor/easymde.js bundles EasyMDE + CodeMirror + show-hint + stex once and sets window.EasyMDE / window.CodeMirror
 import marked from "../waggylabs/static/waggylabs/vendor/marked/marked.min.js"
-import CodeMirror from "../waggylabs/static/waggylabs/vendor/codemirror/codemirror.min.js"
-import EasyMDE from "../waggylabs/static/waggylabs/vendor/easymde/easymde.min.js"
+import "./vendor/easymde.js"
 
 if (typeof window !== "undefined") {
-    window.CodeMirror = CodeMirror;
-    window.EasyMDE = EasyMDE;
     window.marked = marked;
 }
 
-import "../waggylabs/static/waggylabs/vendor/codemirror/mode/stex/stex.js"
-import "../waggylabs/static/waggylabs/vendor/codemirror/addon/hint/show-hint.js"
 import "../waggylabs/static/waggylabs/js/widgets/markdown-mathjax.js"
 import "../waggylabs/static/waggylabs/js/widgets/markdown-emoji.js"
 import "../waggylabs/static/waggylabs/js/widgets/easymde-attach.js"
